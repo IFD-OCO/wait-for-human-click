@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wait-for-human-click demo</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f4f6; font: 16px/1.5 system-ui, sans-serif; color: #111827; }
+    .card { width: 360px; padding: 28px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 0 0 20px; color: #4b5563; }
+    .row { display: flex; gap: 12px; justify-content: flex-end; }
+    button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+    #approve { background: #2563eb; border-color: #2563eb; color: #fff; }
+    #result { margin: 16px 0 0; font-weight: 600; color: #047857; min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Authorize "Example Agent"?</h1>
+    <p>The agent is paused and waiting for you. Only a real click on Approve lets it continue.</p>
+    <div class="row">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="button" id="approve">Approve</button>
+    </div>
+    <p id="result" role="status"></p>
+  </div>
+  <script>
+    document.getElementById('approve').addEventListener('click', () => {
+      document.getElementById('result').textContent = 'Done';
+    });
+    document.getElementById('cancel').addEventListener('click', () => {
+      document.getElementById('result').textContent = 'Cancelled';
+    });
+  </script>
+</body>
+</html>
